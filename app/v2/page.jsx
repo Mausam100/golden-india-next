@@ -18,7 +18,7 @@ export default function V2Page() {
         <V2Builder />
         <V2Reserve />
       </main>
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }
