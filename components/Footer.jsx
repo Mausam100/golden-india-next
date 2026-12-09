@@ -1,0 +1,62 @@
+import Image from "next/image";
+import credits from "@/data/credits.json";
+import { BOOKING_URL, GIFT_URL, ORDER_URL, restaurants, SITE } from "@/data/menu";
+
+const links = [
+  ["Order online", ORDER_URL],
+  ["Book a table", BOOKING_URL],
+  ["Gift voucher", GIFT_URL],
+  ["Special menu", `${SITE}/special-menu/`],
+  ["Catering", `${SITE}/catering/`],
+  ["About us", `${SITE}/about-us/`],
+  ["Contact", `${SITE}/contact-us/`],
+  ["Jobs", `${SITE}/jobs/`],
+  ["Imprint", `${SITE}/wp-content/uploads/2026/04/Impressum_GoldenIndia.pdf`],
+  ["Privacy", `${SITE}/wp-content/uploads/2026/04/PrivacyPolicy_GoldenIndia.pdf`],
+  ["Terms", `${SITE}/wp-content/uploads/2026/04/AGB-GoldenIndia.pdf`],
+];
+
+export default function Footer() {
+  return (
+    <footer className="overflow-hidden border-t border-ivory/10 bg-espresso text-ivory">
+      <div className="mx-auto max-w-[1400px] px-5 pt-14 md:px-10">
+        <Image src="/site/logo.svg" alt="Golden India" width={150} height={47} className="mx-auto mb-12 h-auto w-48" />
+        <ul className="grid gap-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          {restaurants.map((r) => (
+            <li key={r.city}>
+              <p className="font-display text-xl text-blush">{r.city}</p>
+              <p className="text-ivory/60">{r.address}</p>
+              <a href={`tel:${r.phone.replace(/\s/g, "")}`} className="hover:text-blush">
+                {r.phone}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <nav aria-label="Footer" className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-ivory/10 pt-6">
+          {links.map(([label, href]) => (
+            <a key={label} href={href} target="_blank" rel="noreferrer" className="text-[10px] tracking-[0.2em] uppercase opacity-70 hover:text-blush hover:opacity-100">
+              {label}
+            </a>
+          ))}
+        </nav>
+        <details className="mt-6 text-xs text-ivory/55">
+          <summary className="cursor-pointer">Photo credits</summary>
+          <p className="mt-3">Drink photos are illustrative, from Wikimedia Commons, and cropped to fit. Licence terms are linked from each file page.</p>
+          <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+            {credits.map((c) => (
+              <li key={c.id}>
+                <a href={c.page} target="_blank" rel="noreferrer" className="underline hover:text-blush">
+                  {c.title}
+                </a>
+                {` · ${c.author} · ${c.license}`}
+              </li>
+            ))}
+          </ul>
+        </details>
+        <p aria-hidden="true" data-reveal className="mt-8 -mb-[0.22em] text-center font-display text-[11.5vw] leading-none whitespace-nowrap uppercase min-[1400px]:text-[10.5rem]">
+          Golden India
+        </p>
+      </div>
+    </footer>
+  );
+}
