@@ -4,7 +4,6 @@ Next.js (App Router, JavaScript, Tailwind CSS, GSAP, Lenis).
 
     npm install
     npm run dev
-
 ## Before launch
 - Dishes, drinks and all prices in `data/menu.js` are sample content.
 - "Send to the kitchen" and the reservation form are front-end previews. They send nothing and link to order.goldenindia.ch.
