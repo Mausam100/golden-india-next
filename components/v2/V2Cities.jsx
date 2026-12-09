@@ -31,7 +31,7 @@ export default function V2Cities() {
             const dish = dishById(c.dish);
             return (
               <li key={c.id} className={spans[k % 4]}>
-                <Reveal delay={(k % 2) * 120} className="group relative h-full min-h-[460px] overflow-hidden rounded-[2rem] border border-white/10">
+                <Reveal delay={(k % 2) * 120} className="group relative h-full min-h-[520px] lg:min-h-[460px] overflow-hidden rounded-[2rem] border border-white/10">
                   <Image src={`/photos/restaurants/${r.id}.webp`} alt={`Golden India ${r.city}`} fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0" style={{ background: `linear-gradient(to top, #0d0908 8%, #0d0908cc 32%, ${c.color}33 70%, transparent)` }} />
                   <span className="v2-glass absolute top-5 left-5 rounded-full px-3.5 py-1.5 text-xs font-semibold">
@@ -39,7 +39,7 @@ export default function V2Cities() {
                   </span>
                   <span className="absolute top-5 right-5 rounded-full bg-[#e8a03c] px-3.5 py-1.5 text-xs font-bold text-[#1a100c]">CHF {dish.price}</span>
 
-                  <span className="absolute right-6 bottom-[8.5rem] block aspect-square w-[34%] max-w-52 rounded-full bg-[conic-gradient(from_200deg,#6b4518,#f3d68e,#a87430,#fbe7b0,#6b4518,#e9c477,#8a5a1e,#f3d68e,#6b4518)] p-[4%] shadow-[0_22px_30px_#000c] transition duration-700 group-hover:-translate-y-2 group-hover:rotate-6">
+                  <span className="absolute top-20 right-5 block aspect-square w-[30%] max-w-52 lg:top-auto lg:right-6 lg:bottom-[8.5rem] lg:w-[34%] rounded-full bg-[conic-gradient(from_200deg,#6b4518,#f3d68e,#a87430,#fbe7b0,#6b4518,#e9c477,#8a5a1e,#f3d68e,#6b4518)] p-[4%] shadow-[0_22px_30px_#000c] transition duration-700 group-hover:-translate-y-2 group-hover:rotate-6">
                     <span className="block size-full overflow-hidden rounded-full bg-[#2a0a10]">
                       <img src={dish.image} alt="" className="size-full scale-[1.25] object-cover" />
                     </span>

@@ -15,11 +15,11 @@ const pad = (v) => String(v).padStart(2, "0");
 
 // Five places where the selected dish's ingredients float. They fly out of the plate.
 const slots = [
-  { pos: "left-[-17%] top-[-14%] w-[17%] lg:left-[4%] lg:top-[-6%] lg:w-[10%]", rot: -18 },
-  { pos: "left-[60%] top-[11%] w-[6.5%] lg:left-[24%] lg:top-[10%] lg:w-[6%]", rot: 20 },
-  { pos: "right-[-8%] top-[8%] w-[13%] lg:right-[1%] lg:top-[5%] lg:w-[13%]", rot: 14 },
-  { pos: "left-[36%] top-[62%] w-[8%] lg:left-[20%] lg:top-[70%] lg:w-[8%]", rot: -22 },
-  { pos: "left-[74%] top-[58%] w-[8%] lg:left-[73%] lg:top-[66%] lg:w-[9%]", rot: 30 },
+  { pos: "left-[1%] top-[-4%] w-[15%] lg:left-[4%] lg:top-[-6%] lg:w-[10%]", rot: -18 },
+  { pos: "left-[44%] top-[-8%] w-[8%] lg:left-[24%] lg:top-[10%] lg:w-[6%]", rot: 20 },
+  { pos: "right-[1%] top-[0%] w-[15%] lg:right-[1%] lg:top-[5%] lg:w-[13%]", rot: 14 },
+  { pos: "left-[6%] top-[66%] w-[11%] lg:left-[20%] lg:top-[70%] lg:w-[8%]", rot: -22 },
+  { pos: "left-[80%] top-[64%] w-[11%] lg:left-[73%] lg:top-[66%] lg:w-[9%]", rot: 30 },
 ];
 
 export default function V2Hero() {
@@ -50,7 +50,7 @@ export default function V2Hero() {
       const big = window.matchMedia("(min-width: 1024px)").matches;
       el.style.left = `${50 + (big ? 23 : 24) * Math.cos(a)}%`;
       el.style.top = `${(big ? 66 : 60) + (big ? 9 : 11) * sy}%`;
-      el.style.width = `${(big ? 30 : 34) * s}%`;
+      el.style.width = `${(big ? 30 : 38) * s}%`;
       el.style.opacity = String(Math.min(1, Math.max(0, (sy + 0.75) / 0.5)));
       el.style.zIndex = String(10 + Math.round(sy * 10));
       el.style.filter = `brightness(${0.5 + 0.5 * Math.min(1, depth * 1.7)})`;
@@ -166,10 +166,10 @@ export default function V2Hero() {
 
   return (
     <section ref={root} id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden transition-[background-color] duration-[900ms]" style={{ backgroundColor: `color-mix(in srgb, ${s.color} 64%, #0b0706)` }}>
-      <div className="relative mx-auto w-full max-w-[1700px] flex-1 px-5 pt-24 pb-8 md:px-10 lg:pt-20">
+      <div className="relative mx-auto w-full max-w-[1700px] flex flex-1 flex-col px-5 pt-24 pb-8 md:px-10 lg:block lg:pt-20">
         <div
           ref={stage}
-          className="relative mx-auto mt-6 aspect-[1.3/1] w-full [container-type:inline-size] max-lg:max-w-[560px] lg:aspect-[1.8/1] lg:max-w-[min(78vw,calc((100svh-190px)*1.8))]"
+          className="relative mx-auto mt-4 aspect-[1.2/1] w-full [container-type:inline-size] max-lg:order-1 max-lg:max-w-[560px] lg:aspect-[1.8/1] lg:max-w-[min(78vw,calc((100svh-190px)*1.8))]"
           onPointerEnter={() => setPaused(true)}
           onPointerDown={(e) => (dragFrom.current = e.clientX)}
           onPointerUp={onUp}
@@ -266,7 +266,7 @@ export default function V2Hero() {
         </div>
 
         {/* Left: copy and buttons */}
-        <div className="relative z-10 mt-6 lg:absolute lg:top-[24%] lg:left-[3%] lg:mt-0 lg:w-[19%]">
+        <div className="relative z-10 mt-6 max-lg:order-3 lg:absolute lg:top-[24%] lg:left-[3%] lg:mt-0 lg:w-[19%]">
           <p className="v2h-text v2-mono flex items-center gap-3 text-white/85">
             <span>{pad(view + 1)}</span>
             <span className="h-px w-14 bg-white/60" />
@@ -290,12 +290,13 @@ export default function V2Hero() {
         </div>
 
         {/* Right: price and ingredients */}
-        <div className="v2h-text relative z-10 mt-8 lg:absolute lg:top-[40%] lg:right-[3%] lg:mt-0 lg:w-[16%]">
+        <div className="v2h-text relative z-10 mt-8 grid grid-cols-2 items-start gap-6 max-lg:order-4 lg:absolute lg:top-[40%] lg:right-[3%] lg:mt-0 lg:block lg:w-[16%]">
           <p className="v2-title flex items-start gap-1 text-6xl leading-none text-white lg:text-[4.2rem]">
             <span className="v2-mono mt-2 !text-[0.8rem] !tracking-normal">CHF</span>
             {dish.price}
           </p>
-          <p className="v2-mono mt-6 text-[0.62rem] text-white/70">Ingredients</p>
+          <div>
+          <p className="v2-mono text-[0.62rem] text-white/70 lg:mt-6">Ingredients</p>
           <ul className="mt-3 space-y-3">
             {dish.ingredients.map((x) => (
               <li key={x} className="flex items-center gap-3 text-[13px] font-semibold text-white">
@@ -306,11 +307,12 @@ export default function V2Hero() {
               </li>
             ))}
           </ul>
+          </div>
         </div>
 
         {/* Bottom: numbered tabs, arrows, drag switch */}
-        <div className="relative z-10 mt-8 lg:mt-0 lg:-translate-y-2">
-          <div className="mx-auto flex max-w-[640px] items-start gap-3 overflow-x-auto pb-1 sm:gap-4">
+        <div className="relative z-10 mt-5 max-lg:order-2 lg:mt-0 lg:-translate-y-2">
+          <div className="mx-auto flex max-w-[640px] items-start gap-3 overflow-x-auto pb-1 [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden">
             {stages.map((st, k) => (
               <button key={st.id} type="button" onClick={() => pick(k)} aria-current={k === active} className="group min-w-[72px] flex-1 text-left">
                 <span className={`block h-[3px] rounded-full transition ${k === active ? "bg-white" : "bg-white/30 group-hover:bg-white/60"}`} />
@@ -319,11 +321,11 @@ export default function V2Hero() {
               </button>
             ))}
           </div>
-          <label className="v2-mono mt-6 flex w-max items-center gap-3 text-[0.62rem] text-white/85 lg:absolute lg:bottom-1 lg:left-[3%] lg:mt-0">
+          <label className="v2-mono mt-6 flex w-max max-lg:hidden items-center gap-3 text-[0.62rem] text-white/85 lg:absolute lg:bottom-1 lg:left-[3%] lg:mt-0">
             <button type="button" role="switch" aria-checked={dragOn} aria-label="Drag to turn the thaal" onClick={() => setDragOn(!dragOn)} className="v2-switch" />
             Drag to turn the thaal
           </label>
-          <div className="mt-5 flex items-center gap-2 lg:absolute lg:right-[3%] lg:bottom-0 lg:mt-0">
+          <div className="mt-4 flex items-center justify-center gap-2 lg:absolute lg:right-[3%] lg:bottom-0 lg:mt-0">
             <button type="button" onClick={() => pick((active + n - 1) % n, 1)} aria-label="Previous dish" className="grid size-11 place-items-center rounded-full border border-white/70 text-white transition hover:bg-white hover:text-[#1a100c]">
               ←
             </button>
