@@ -7,9 +7,10 @@ import { useTable } from "./TableContext";
 
 // Hash links start with "/" so they also work from the /menu page.
 const links = [
-  ["Story", "/#story"],
-  ["Restaurants", "/#restaurants"],
-  ["Services", "/#services"],
+  ["About us", "/#story"],
+  ["Our restaurants", "/#restaurants"],
+  ["Special menu", "/#catering"],
+  ["Catering", "/#catering"],
   ["Menu", "/menu"],
   ["Book a table", "/#visit"],
 ];
@@ -24,7 +25,7 @@ export default function Navbar() {
         </Link>
         <nav aria-label="Primary" className="order-3 flex w-full flex-wrap justify-center gap-x-4 gap-y-2 pt-3 sm:gap-x-7 md:order-none md:w-auto md:pt-0">
           {links.map(([label, href]) => (
-            <Link key={href} href={href} className="text-[11px] tracking-[0.22em] uppercase opacity-70 transition hover:text-blush hover:opacity-100">
+            <Link key={label} href={href} className={`${label === "Special menu" ? "hidden sm:inline " : ""}text-[11px] tracking-[0.22em] uppercase opacity-70 transition hover:text-blush hover:opacity-100`}>
               {label}
             </Link>
           ))}

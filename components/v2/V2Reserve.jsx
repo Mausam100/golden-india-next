@@ -66,7 +66,7 @@ export default function V2Reserve() {
             <div className="relative overflow-hidden rounded-[2.2rem] border border-white/10 bg-[radial-gradient(circle_at_20%_0%,#8a1a2c,#4a0f1a_55%,#2a0a10)] shadow-[0_40px_100px_#000c]">
               <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#e8a03c]/20 blur-3xl" />
               <div className="relative px-6 py-10 sm:px-12 sm:py-14">
-                <p className="v2-eyebrow">Reservations</p>
+                <p className="v2-eyebrow">Reserve table</p>
                 <h2 className="mt-5 text-5xl leading-[0.98] font-extrabold tracking-[-0.04em] text-white sm:text-6xl">
                   Pull up <span className="v2-serif font-semibold text-[#f0b968] italic">a chair.</span>
                 </h2>

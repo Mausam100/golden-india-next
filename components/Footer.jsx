@@ -1,6 +1,6 @@
 import Image from "next/image";
 import credits from "@/data/credits.json";
-import { BOOKING_URL, GIFT_URL, HOURS, ORDER_URL, restaurants, SITE } from "@/data/menu";
+import { BOOKING_URL, copy, GIFT_URL, HOURS, ORDER_URL, restaurants, SITE } from "@/data/menu";
 
 const links = [
   ["Order online", ORDER_URL],
@@ -22,6 +22,14 @@ export default function Footer() {
   return (
     <footer className="overflow-hidden border-t border-ivory/10 bg-espresso text-ivory">
       <div className="mx-auto max-w-[1400px] px-5 pt-14 md:px-10">
+        <div className="mb-14 border-b border-ivory/10 pb-14 text-center">
+          <p className="eyebrow justify-center">Contact us</p>
+          <h2 className="mt-4 font-display text-4xl text-gold sm:text-5xl">{copy.contactTitle}</h2>
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ivory/65">{copy.contactText}</p>
+          <a href={`${SITE}/contact-us/`} target="_blank" rel="noreferrer" className="btn mt-6 inline-block bg-cream text-ink hover:bg-blush">
+            Send us a message
+          </a>
+        </div>
         <Image src="/site/logo.svg" alt="Golden India" width={150} height={47} className="mx-auto mb-12 h-auto w-48" />
         <ul className="grid gap-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
           {restaurants.map((r) => (

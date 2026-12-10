@@ -215,6 +215,10 @@ export const copy = {
   restaurantsTitle: "Serving tradition across cities",
   restaurantsText: "Explore our branches and enjoy the Golden Experience.",
   tradition: "At Golden India, we bring centuries of Indian culinary heritage to the Swiss Alps, combining authentic recipes, local ingredients, and a modern dining experience designed for every moment.",
+  specialMenus: "Indulge in a curated culinary journey with our exclusive special menus, thoughtfully crafted to celebrate the rich heritage and vibrant flavours of Indian cuisine. Each dish is prepared using authentic spices, fresh ingredients, and time-honoured techniques to deliver a truly memorable dining experience.",
+  cateringHome: "From intimate gatherings to grand celebrations, savour authentic Indian flavours crafted to make every event unforgettable.",
+  contactTitle: "We'd love to hear from you",
+  contactText: "Got a question for the team? Maybe you'd like to make a suggestion? Or just get in touch to say hello.",
   specialMenu: "From festive celebrations to quiet dinners, our special menu brings exclusive creations made with care, tradition, and a hint of surprise.",
   catering: "Whether it's a corporate gathering, a wedding celebration, or a private soirée, our catering team curates an unforgettable culinary journey. From custom-designed menus to live food stations, we bring the essence of India, beautifully plated and flawlessly served.",
 };

@@ -14,8 +14,8 @@ export default function V2Page() {
       <V2Nav />
       <main>
         <V2Hero />
-        <V2Cities />
         <V2Atmosphere />
+        <V2Cities />
         <V2Services />
         <V2Builder />
         <V2Reserve />

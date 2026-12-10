@@ -4,7 +4,7 @@ import { SITE } from "@/data/menu";
 const cards = [
   {
     title: "Special menus",
-    text: "From festive celebrations to quiet dinners, our special menu brings exclusive creations made with care, tradition, and a hint of surprise.",
+    text: "Indulge in a curated culinary journey with our exclusive special menus: vegetarian, vegan and Jain, crafted to celebrate the rich heritage of Indian cuisine.",
     cta: "Explore our specials",
     href: `${SITE}/special-menu/`,
     src: "/site/special-menus.webp",
@@ -14,7 +14,7 @@ const cards = [
   {
     title: "Weddings & engagements",
     text: "Celebrate love with a royal Indian feast. Festive celebrations with traditional flavours for joyous moments.",
-    cta: "Plan your catering",
+    cta: "Plan your catering with us",
     href: `${SITE}/catering/`,
     src: "/site/catering-wedding.webp",
     w: 406,
@@ -23,7 +23,7 @@ const cards = [
   {
     title: "Private & corporate",
     text: "Intimate setups for close circles, and professional menus that impress, with custom menus and live food stations.",
-    cta: "Plan your catering",
+    cta: "Plan your catering with us",
     href: `${SITE}/catering/`,
     src: "/site/catering-private.webp",
     w: 406,
@@ -35,10 +35,13 @@ export default function OccasionsSection() {
   return (
     <section id="catering" aria-labelledby="occasions-title" className="anchor bg-plum text-ivory">
       <div className="mx-auto max-w-[1400px] px-5 py-24 text-center md:px-10">
-        <p className="eyebrow justify-center">Catering, the golden way</p>
+        <p className="eyebrow justify-center">Special menus · Catering</p>
         <h2 id="occasions-title" data-reveal className="mt-4 font-display text-4xl text-gold sm:text-5xl">
-          For every occasion
+          Authentic Indian catering
         </h2>
+        <p data-reveal className="mx-auto mt-5 max-w-xl leading-relaxed text-ivory/70">
+          From intimate gatherings to grand celebrations, savour authentic Indian flavours crafted to make every event unforgettable.
+        </p>
         <ul className="mt-14 grid items-end gap-10 md:grid-cols-3">
           {cards.map((c) => (
             <li key={c.title} className="group">

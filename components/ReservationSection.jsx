@@ -65,7 +65,7 @@ export default function ReservationSection() {
     <section id="visit" className="anchor relative overflow-hidden bg-espresso text-ivory">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-[3fr_2fr]">
         <div>
-          <p className="eyebrow">Visit</p>
+          <p className="eyebrow">Reserve table</p>
           <h2 className="mt-4 font-display text-5xl sm:text-6xl">
             A table for <em className="text-coral">{guests === 2 ? "two." : `${guests}.`}</em>
           </h2>
