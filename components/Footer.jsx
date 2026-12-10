@@ -1,6 +1,6 @@
 import Image from "next/image";
 import credits from "@/data/credits.json";
-import { BOOKING_URL, GIFT_URL, ORDER_URL, restaurants, SITE } from "@/data/menu";
+import { BOOKING_URL, GIFT_URL, HOURS, ORDER_URL, restaurants, SITE } from "@/data/menu";
 
 const links = [
   ["Order online", ORDER_URL],
@@ -8,12 +8,14 @@ const links = [
   ["Gift voucher", GIFT_URL],
   ["Special menu", `${SITE}/special-menu/`],
   ["Catering", `${SITE}/catering/`],
-  ["About us", `${SITE}/about-us/`],
-  ["Contact", `${SITE}/contact-us/`],
+  ["About Golden India", `${SITE}/about-us/`],
+  ["Contact us", `${SITE}/contact-us/`],
   ["Jobs", `${SITE}/jobs/`],
-  ["Imprint", `${SITE}/wp-content/uploads/2026/04/Impressum_GoldenIndia.pdf`],
-  ["Privacy", `${SITE}/wp-content/uploads/2026/04/PrivacyPolicy_GoldenIndia.pdf`],
-  ["Terms", `${SITE}/wp-content/uploads/2026/04/AGB-GoldenIndia.pdf`],
+  ["Expansion", `${SITE}/expansion/`],
+  ["All restaurants", `${SITE}/our-restaurants/`],
+  ["Impressum", `${SITE}/wp-content/uploads/2026/04/Impressum_GoldenIndia.pdf`],
+  ["Datenschutz", `${SITE}/wp-content/uploads/2026/04/PrivacyPolicy_GoldenIndia.pdf`],
+  ["AGBs", `${SITE}/wp-content/uploads/2026/04/AGB-GoldenIndia.pdf`],
 ];
 
 export default function Footer() {
@@ -32,6 +34,9 @@ export default function Footer() {
             </li>
           ))}
         </ul>
+        <p className="mt-10 text-center text-xs tracking-[0.18em] text-ivory/60 uppercase">
+          Open {HOURS.days} · Lunch {HOURS.lunch} · Dinner {HOURS.dinner}
+        </p>
         <nav aria-label="Footer" className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-ivory/10 pt-6">
           {links.map(([label, href]) => (
             <a key={label} href={href} target="_blank" rel="noreferrer" className="text-[10px] tracking-[0.2em] uppercase opacity-70 hover:text-blush hover:opacity-100">
@@ -56,6 +61,7 @@ export default function Footer() {
         <p aria-hidden="true" data-reveal className="mt-8 -mb-[0.22em] text-center font-display text-[11.5vw] leading-none whitespace-nowrap uppercase min-[1400px]:text-[10.5rem]">
           Golden India
         </p>
+        <p className="pb-6 text-center text-[10px] text-ivory/45">© Copyright 2026 Golden India. All rights reserved.</p>
       </div>
     </footer>
   );

@@ -5,11 +5,12 @@ import Link from "next/link";
 import { ORDER_URL } from "@/data/menu";
 import { useTable } from "@/components/TableContext";
 
+// Same sections as the live site: About us, Our restaurants, Special menu, Catering.
 const links = [
-  ["Menu", "#top"],
-  ["Our cities", "#cities"],
-  ["The table", "#table"],
-  ["Story", "#story"],
+  ["About us", "#story"],
+  ["Our restaurants", "#cities"],
+  ["Special menu", "#services"],
+  ["Catering", "#catering"],
 ];
 
 export default function V2Nav() {
@@ -20,9 +21,9 @@ export default function V2Nav() {
         <a href="#top" aria-label="Golden India, top">
           <Image src="/site/logo.svg" alt="Golden India" width={150} height={47} loading="eager" className="h-auto w-24 sm:w-32" />
         </a>
-        <nav aria-label="Primary" className="hidden gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden gap-1 lg:flex">
           {links.map(([label, href]) => (
-            <a key={href} href={href} className="rounded-full px-4 py-2 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white">
+            <a key={href} href={href} className="rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap text-white/75 transition hover:bg-white/10 hover:text-white">
               {label}
             </a>
           ))}
@@ -33,7 +34,7 @@ export default function V2Nav() {
             <span className="grid min-w-5 place-items-center rounded-full bg-[#e8a03c] px-1.5 text-[11px] font-bold text-[#1a100c]">{count}</span>
           </a>
           <a href="#reserve" className="v2-btn v2-btn-line !px-5 !py-2.5">
-            Reserve
+            Book a table
           </a>
           <a href={ORDER_URL} target="_blank" rel="noreferrer" className="v2-btn v2-btn-cream hidden !px-5 !py-2.5 lg:inline-flex">
             Order online

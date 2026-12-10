@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { BOOKING_URL, restaurants, slots } from "@/data/menu";
+import { BOOKING_URL, HOURS, restaurants, slots } from "@/data/menu";
 import { Bloom, CurryLeaf, Ingredient } from "./Art";
 import Reveal from "./Reveal";
 
@@ -165,7 +165,9 @@ export default function V2Reserve() {
               </div>
               <div>
                 <dt className="text-sm font-semibold text-[#f0b968]">Hours</dt>
-                <dd className="mt-1.5 text-[15px] text-white/75">Open for lunch and dinner. Ask us for today&apos;s times.</dd>
+                <dd className="mt-1.5 text-[15px] text-white/75">{HOURS.days}
+                  <br />
+                  Lunch {HOURS.lunch} · Dinner {HOURS.dinner}</dd>
               </div>
               <div>
                 <dt className="text-sm font-semibold text-[#f0b968]">Say namaste</dt>

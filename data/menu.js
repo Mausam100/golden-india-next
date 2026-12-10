@@ -203,4 +203,26 @@ export const restaurants = [
   { id: "fribourg", city: "Fribourg", address: "Rue de Lausanne 81, 1700 Fribourg", phone: "+41 26 303 79 25" },
 ];
 
+// Copy taken from the live site (goldenindia-wp.creatoro.in). All eight restaurants share these hours.
+export const HOURS = { days: "Monday to Sunday", lunch: "11:45 – 14:15", dinner: "17:30 – 22:00" };
+export const copy = {
+  heroTitle: "Golden flavours, Indian essence",
+  welcome: "Welcome to a culinary journey through the vibrant flavours of India. Golden India is thoughtfully designed to take diners on a rich and immersive sensory experience.",
+  legacy: [
+    "At Golden India, we bring the authentic taste of India to the breathtaking Swiss Alps. Since our beginning, our mission has been simple: serve traditional Indian flavours with a modern touch, crafted from the freshest ingredients and a passion for excellence.",
+    "From fragrant curries and sizzling tandoori to rich biryanis and freshly baked naan, every dish is made to honour India's rich culinary heritage while catering to the tastes of our diverse guests. At Golden India, it's more than just food: it's about creating memories, sharing culture, and offering a true taste of India in the heart of the Alps.",
+  ],
+  restaurantsTitle: "Serving tradition across cities",
+  restaurantsText: "Explore our branches and enjoy the Golden Experience.",
+  tradition: "At Golden India, we bring centuries of Indian culinary heritage to the Swiss Alps, combining authentic recipes, local ingredients, and a modern dining experience designed for every moment.",
+  specialMenu: "From festive celebrations to quiet dinners, our special menu brings exclusive creations made with care, tradition, and a hint of surprise.",
+  catering: "Whether it's a corporate gathering, a wedding celebration, or a private soirée, our catering team curates an unforgettable culinary journey. From custom-designed menus to live food stations, we bring the essence of India, beautifully plated and flawlessly served.",
+};
+export const occasions = [
+  ["Weddings & Engagements", "Celebrate love with a royal Indian feast."],
+  ["Corporate Events", "Professional menus that impress."],
+  ["Festive Celebrations", "Traditional flavours for joyous moments."],
+  ["Private Gatherings", "Intimate setups for close circles."],
+];
+
 export const slots = ["11:45", "12:30", "13:15", "17:30", "18:30", "19:30", "20:30"];

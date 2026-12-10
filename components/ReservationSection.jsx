@@ -143,7 +143,7 @@ export default function ReservationSection() {
         </div>
 
         <aside className="text-sm">
-          <h3 className="eyebrow">Hours · Zürich</h3>
+          <h3 className="eyebrow">Opening hours</h3>
           <dl className="mt-4">
             {[
               ["Lunch, Mon to Sun", "11:45 – 14:15"],
@@ -155,7 +155,7 @@ export default function ReservationSection() {
               </div>
             ))}
           </dl>
-          <p className="mt-2 text-xs text-muted">Hours elsewhere may differ. Please call ahead.</p>
+          <p className="mt-2 text-xs text-muted">The same hours at all eight restaurants.</p>
           <h3 className="eyebrow mt-10">Find us · {place.city}</h3>
           <address className="mt-4 leading-relaxed not-italic">
             {place.address}

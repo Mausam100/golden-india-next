@@ -270,7 +270,7 @@ export default function V2Hero() {
           <p className="v2h-text v2-mono flex items-center gap-3 text-white/85">
             <span>{pad(view + 1)}</span>
             <span className="h-px w-14 bg-white/60" />
-            <span className="leading-snug">Khaas · Signature plate</span>
+            <span className="leading-snug">Golden flavours · Indian essence</span>
           </p>
           <h1 className="v2h-text v2-display mt-5 text-4xl leading-[1.02] font-bold tracking-tight text-white lg:text-[2.3rem] xl:text-[2.9rem]">{s.hook}</h1>
           <p className="v2h-text mt-4 max-w-sm text-sm leading-relaxed text-white/85 lg:text-[15px]">

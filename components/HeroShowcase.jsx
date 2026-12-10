@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { dishById, fullName, heroIds, ORDER_URL } from "@/data/menu";
+import { copy, dishById, fullName, heroIds, ORDER_URL } from "@/data/menu";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 import DishArt, { Garnish, RingText } from "./DishArt";
 import { useTable } from "./TableContext";
@@ -79,7 +79,7 @@ export default function HeroShowcase() {
             Golden flavours, <em className="text-coral">Indian essence</em>
           </h1>
           <p className="hero-fade mt-4 max-w-sm text-sm leading-relaxed text-ivory/65">
-            Eight restaurants from Zürich to the Alps, serving tandoor, curry and biryani the way they are made in India.
+            {copy.welcome}
           </p>
           <div className="hero-fade mt-6 flex flex-wrap gap-3">
             <a href={ORDER_URL} target="_blank" rel="noreferrer" className="btn bg-cream text-ink hover:bg-blush">

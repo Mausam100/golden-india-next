@@ -4,7 +4,7 @@ import { SITE } from "@/data/menu";
 const cards = [
   {
     title: "Special menus",
-    text: "A curated culinary journey, thoughtfully crafted to celebrate the rich heritage and vibrant flavours of Indian cuisine.",
+    text: "From festive celebrations to quiet dinners, our special menu brings exclusive creations made with care, tradition, and a hint of surprise.",
     cta: "Explore our specials",
     href: `${SITE}/special-menu/`,
     src: "/site/special-menus.webp",
@@ -12,8 +12,8 @@ const cards = [
     h: 575,
   },
   {
-    title: "Weddings and celebrations",
-    text: "Celebrate love with a royal Indian feast, or mark a festive occasion with traditional flavours.",
+    title: "Weddings & engagements",
+    text: "Celebrate love with a royal Indian feast. Festive celebrations with traditional flavours for joyous moments.",
     cta: "Plan your catering",
     href: `${SITE}/catering/`,
     src: "/site/catering-wedding.webp",
@@ -21,8 +21,8 @@ const cards = [
     h: 462,
   },
   {
-    title: "Private gatherings",
-    text: "Intimate set-ups for close circles, with custom menus and live food stations.",
+    title: "Private & corporate",
+    text: "Intimate setups for close circles, and professional menus that impress, with custom menus and live food stations.",
     cta: "Plan your catering",
     href: `${SITE}/catering/`,
     src: "/site/catering-private.webp",

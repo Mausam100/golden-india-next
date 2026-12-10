@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { dishById, fullName, ORDER_URL, restaurants, SITE } from "@/data/menu";
+import { copy, dishById, fullName, HOURS, ORDER_URL, restaurants, SITE } from "@/data/menu";
 import Reveal from "./Reveal";
 import { cityRows } from "./data";
 
@@ -13,7 +13,7 @@ export default function V2Cities() {
       <div className="mx-auto max-w-[1240px] px-4 md:px-8">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="v2-eyebrow">Eight restaurants</p>
+            <p className="v2-eyebrow">Serving tradition across cities</p>
             <h2 className="mt-5 text-5xl leading-[0.98] font-extrabold tracking-[-0.04em] sm:text-7xl">
               One kitchen,
               <br />
@@ -21,7 +21,7 @@ export default function V2Cities() {
             </h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-white/60">
-            Every masala is roasted and ground the morning it is cooked. Each restaurant keeps its own mountain, its own room and its own signature plate.
+            {copy.tradition}
           </p>
         </Reveal>
 
@@ -48,9 +48,13 @@ export default function V2Cities() {
                   <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                     <h3 className="text-5xl leading-none font-extrabold tracking-[-0.04em] sm:text-6xl">{r.city}</h3>
                     <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">
-                      {dish.note} {c.line}
+                      {dish.note}
                     </p>
-                    <p className="mt-3 text-xs text-white/45">{r.address}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-white/55">
+                      {r.address} · <a href={`tel:${r.phone.replace(/s/g, "")}`} className="hover:text-white">{r.phone}</a>
+                      <br />
+                      {HOURS.days} · Lunch {HOURS.lunch} · Dinner {HOURS.dinner}
+                    </p>
                     <div className="mt-5 flex flex-wrap gap-2.5">
                       <a href={`${SITE}/restaurant/golden-india-${r.id}/`} target="_blank" rel="noreferrer" className="v2-btn v2-btn-cream">
                         Visit {r.city} <span aria-hidden="true">↗</span>
@@ -73,6 +77,9 @@ export default function V2Cities() {
               {r.city}
             </a>
           ))}
+          <a href={`${SITE}/our-restaurants/`} target="_blank" rel="noreferrer" className="v2-btn v2-btn-cream !py-2.5">
+            View all <span aria-hidden="true">↗</span>
+          </a>
         </Reveal>
       </div>
     </section>

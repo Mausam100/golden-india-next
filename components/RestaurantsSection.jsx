@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { restaurants, SITE } from "@/data/menu";
+import { copy, restaurants, SITE } from "@/data/menu";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 export default function RestaurantsSection() {
@@ -20,7 +20,7 @@ export default function RestaurantsSection() {
         gsap.to(el, {
           x: () => -distance(),
           ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: root.current, start: "20% top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
         });
         return () => (el.parentElement.style.overflowX = "");
       });
@@ -34,8 +34,9 @@ export default function RestaurantsSection() {
         <div className="mx-auto w-full max-w-[1400px] px-5 md:px-10">
           <p className="eyebrow">Our restaurants</p>
           <h2 id="restaurants-title" className="mt-4 font-display text-4xl sm:text-5xl">
-            Eight rooms, <em className="text-coral">one welcome.</em>
+            Serving tradition <em className="text-coral">across cities</em>
           </h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-ivory/65">{copy.restaurantsText}</p>
         </div>
         <div className="mt-10 overflow-x-auto">
           <ul ref={track} className="flex w-max gap-5 px-5 md:px-10">

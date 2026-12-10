@@ -11,10 +11,10 @@ export const stages = [
 
 // Restaurants shown in "One kitchen, eight cities", each paired with a signature dish.
 export const cityRows = [
-  { id: "zurich", dish: "tikka-masala", color: "#b3261e", line: "Open seven days, lunch and dinner." },
-  { id: "grindelwald", dish: "biryani", color: "#c84b28", line: "Warm plates under the Eiger." },
-  { id: "zermatt", dish: "palak", color: "#0e6b47", line: "Dinner with the Matterhorn outside." },
-  { id: "wengen", dish: "paneer-karahi", color: "#c23a72", line: "A car-free village and a full tandoor." },
+  { id: "zurich", dish: "tikka-masala", color: "#b3261e" },
+  { id: "grindelwald", dish: "biryani", color: "#c84b28" },
+  { id: "zermatt", dish: "palak", color: "#0e6b47" },
+  { id: "wengen", dish: "paneer-karahi", color: "#c23a72" },
 ];
 
 export const buildIds = ["tikka-masala", "biryani", "palak", "paneer-karahi", "dal-tadka", "samosa"];

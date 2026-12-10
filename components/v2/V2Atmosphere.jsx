@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { dishById, heroIds } from "@/data/menu";
+import { copy, dishById, heroIds } from "@/data/menu";
 import Arch from "./Arch";
 import Reveal from "./Reveal";
 
@@ -9,16 +9,18 @@ export default function V2Atmosphere() {
     <section id="story" className="relative overflow-hidden border-t border-[#d8a45e]/15 bg-[#140d0b] pt-24 md:pt-32">
       <div className="mx-auto grid max-w-[1300px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <Reveal>
-          <p className="v2-eyebrow">Golden Legacy</p>
-          <h2 className="mt-5 text-5xl leading-[0.98] font-extrabold tracking-[-0.04em] text-white sm:text-7xl">Come hungry.</h2>
-          <p className="v2-serif mt-2 text-5xl text-[#cfc3b6] italic sm:text-6xl">Leave in awe.</p>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-[#a89b91]">
-            At Golden India we bring the authentic taste of India to the Swiss Alps. Traditional flavours with a modern touch, made from the freshest ingredients and plated the moment the tadka is poured.
-          </p>
+          <p className="v2-eyebrow">About Golden Legacy</p>
+          <h2 className="mt-5 text-5xl leading-[0.98] font-extrabold tracking-[-0.04em] text-white sm:text-7xl">Where culture</h2>
+          <p className="v2-serif mt-2 text-5xl text-[#cfc3b6] italic sm:text-6xl">meets cuisine.</p>
+          {copy.legacy.map((p) => (
+            <p key={p.slice(0, 20)} className="mt-5 max-w-md text-sm leading-relaxed text-[#a89b91]">
+              {p}
+            </p>
+          ))}
           <ul className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-[#d8a45e]/25 pt-6 text-center">
             {[
               ["8", "Restaurants"],
-              ["7", "Days in Zürich"],
+              ["7", "Days a week"],
               ["2", "Daily services"],
             ].map(([v, l]) => (
               <li key={l}>

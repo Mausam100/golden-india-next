@@ -1,5 +1,6 @@
 "use client";
 
+import { copy } from "@/data/menu";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
@@ -70,8 +71,10 @@ export default function LegacySection() {
           About Golden Legacy
         </h2>
         <p data-reveal className="mx-auto mt-6 max-w-2xl leading-relaxed text-ivory/75">
-          At Golden India, we bring the authentic taste of India to the breathtaking Swiss Alps. Since our beginning, our mission has been simple: serve traditional Indian flavours
-          with a modern touch, crafted from the freshest ingredients and a passion for excellence.
+          {copy.legacy[0]}
+        </p>
+        <p data-reveal className="mx-auto mt-4 max-w-2xl leading-relaxed text-ivory/75">
+          {copy.legacy[1]}
         </p>
 
         <ul className="mt-16 grid grid-cols-2 gap-4 md:gap-8 lg:grid-cols-4">
